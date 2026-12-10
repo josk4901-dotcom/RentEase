@@ -1,63 +1,89 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
 
 function Login() {
-  function handleSubmit(e) {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  useEffect(() => {
+    document.title = "Login | RentEase";
+  }, []);
+
+  const handleLogin = (e) => {
     e.preventDefault();
-    alert("Login form submitted.");
-  }
+    alert("Login form submitted. Authentication is not yet connected.");
+  };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center px-6 py-12">
-      <div className="w-full max-w-md bg-white border border-gray-200 rounded-lg p-8">
-        <h1 className="text-3xl font-bold text-gray-900 text-center">
-          Welcome Back
-        </h1>
+    <>
+      <Navbar />
 
-        <p className="text-gray-500 text-center mt-2">
-          Sign in to your Mtaa Market account
-        </p>
+      <main className="flex min-h-[75vh] items-center justify-center bg-gray-50 px-4 py-12">
+        <div className="w-full max-w-md rounded-xl bg-white p-6 shadow sm:p-8">
+          <h1 className="mb-2 text-center text-3xl font-bold">
+            Welcome Back
+          </h1>
 
-        <form onSubmit={handleSubmit} className="mt-8 space-y-5">
-          <div>
-            <label className="block text-sm font-medium mb-2">
+          <p className="mb-8 text-center text-gray-600">
+            Login to your RentEase account
+          </p>
+
+          <form onSubmit={handleLogin}>
+            <label className="mb-2 block font-medium">
               Email Address
             </label>
             <input
               type="email"
-              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter your email"
-              className="w-full border border-gray-300 rounded-md px-4 py-3 outline-none focus:border-gray-600"
+              required
+              className="mb-5 w-full rounded-lg border p-3 outline-none focus:border-teal-700"
             />
-          </div>
 
-          <div>
-            <label className="block text-sm font-medium mb-2">
+            <label className="mb-2 block font-medium">
               Password
             </label>
             <input
               type="password"
-              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter your password"
-              className="w-full border border-gray-300 rounded-md px-4 py-3 outline-none focus:border-gray-600"
+              required
+              className="mb-6 w-full rounded-lg border p-3 outline-none focus:border-teal-700"
             />
-          </div>
 
-          <button
-            type="submit"
-            className="w-full bg-gray-900 text-white py-3 rounded-md hover:bg-gray-700 transition"
+            <button
+              type="submit"
+              className="w-full rounded-lg bg-black py-3 text-white transition hover:bg-gray-800"
+            >
+              Login
+            </button>
+          </form>
+
+          <p className="mt-6 text-center text-gray-600">
+            Don't have an account?{" "}
+            <Link
+              to="/register"
+              className="font-semibold text-teal-700 hover:underline"
+            >
+              Register
+            </Link>
+          </p>
+
+          <Link
+            to="/"
+            className="mt-5 block text-center text-gray-500 hover:text-black"
           >
-            Login
-          </button>
-        </form>
-
-        <p className="text-center text-gray-600 mt-6">
-          Don't have an account?{" "}
-          <Link to="/login" className="font-semibold underline">
-            Sign in
+            Back to Home
           </Link>
-        </p>
-      </div>
-    </div>
+        </div>
+      </main>
+
+      <Footer />
+    </>
   );
 }
 
